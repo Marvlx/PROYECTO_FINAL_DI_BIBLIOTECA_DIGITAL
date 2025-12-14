@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Digital | Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero__contenido">
+            <h1>Biblioteca Digital</h1>
+            <p class="hero__subtitulo">Gestiona el catalogo, las personas y los prestamos con un solo tablero.</p>
+        </div>
+        <div class="hero__ilustracion"></div>
+    </header>
+
+    <main class="contenedor">
+        <section class="panel">
+            <div class="panel__cabecera">
+                <div>
+                    <p class="panel__eyebrow">Coleccion</p>
+                    <h2>Gestion de libros</h2>
+                    <p class="panel__descripcion">Busca, agrega y mantiene al dia tu biblioteca.</p>
+                </div>
+                <div class="panel__acciones">
+                    <input type="text" id="entradaBusqueda" placeholder="Buscar por titulo o autor">
+                    <button id="botonBuscar">Buscar</button>
+                    <button id="botonVerLibros" class="btn-secundario">Ver todo</button>
+                </div>
+            </div>
+
+            <div class="panel__contenido panel__contenido--dos">
+                <div class="tarjeta tarjeta--formulario">
+                    <div class="tarjeta__titulo">
+                        <p class="panel__eyebrow">Nuevo registro</p>
+                        <h3>Agregar libro</h3>
+                    </div>
+                    <form id="formularioLibro" class="formulario">
+                        <label>
+                            <span>Titulo</span>
+                            <input type="text" id="tituloLibro" required>
+                        </label>
+                        <label>
+                            <span>Autor</span>
+                            <input type="text" id="autorLibro" required>
+                        </label>
+                        <label>
+                            <span>Categoria</span>
+                            <input type="text" id="categoriaLibro" placeholder="Ficcion, ensayo, etc.">
+                        </label>
+                        <label>
+                            <span>Copias totales</span>
+                            <input type="number" id="copiasLibro" min="1" value="1" required>
+                        </label>
+                        <button type="submit">Guardar libro</button>
+                    </form>
+                </div>
+
+                <div class="tarjeta tarjeta--tabla">
+                    <div class="tarjeta__titulo">
+                        <p class="panel__eyebrow">Inventario</p>
+                        <h3>Libros registrados</h3>
+                    </div>
+                    <div class="tabla">
+                        <div class="tabla__scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Titulo</th>
+                                        <th>Autor</th>
+                                        <th>Categoria</th>
+                                        <th>Copias totales</th>
+                                        <th>Copias disponibles</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cuerpoLibros"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel__cabecera">
+                    <div>
+                    <p class="panel__eyebrow">Personas</p>
+                    <h2>Gestion de usuarios</h2>
+                    <p class="panel__descripcion">Centraliza los lectores y su información.</p>
+                </div>
+                <button id="botonVerUsuarios" class="btn-secundario">Ver usuarios</button>
+            </div>
+
+            <div class="panel__contenido panel__contenido--dos">
+                <div class="tarjeta tarjeta--formulario">
+                    <div class="tarjeta__titulo">
+                        <p class="panel__eyebrow">Nuevo lector</p>
+                        <h3>Registrar usuario</h3>
+                    </div>
+                    <form id="formularioUsuario" class="formulario">
+                        <label>
+                            <span>Nombre</span>
+                            <input type="text" id="nombreUsuario" required>
+                        </label>
+                        <label>
+                            <span>Correo</span>
+                            <input type="email" id="correoUsuario" required>
+                        </label>
+                        <button type="submit">Registrar</button>
+                    </form>
+                </div>
+
+                <div class="tarjeta tarjeta--tabla">
+                    <div class="tarjeta__titulo">
+                        <p class="panel__eyebrow">Directorio</p>
+                        <h3>Usuarios registrados</h3>
+                    </div>
+                    <div class="tabla">
+                        <div class="tabla__scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre</th>
+                                        <th>Correo</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cuerpoUsuarios"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel__cabecera">
+                <div>
+                    <p class="panel__eyebrow">Flujo</p>
+                    <h2>Gestion de prestamos</h2>
+                    <p class="panel__descripcion">Controla las entregas y devoluciones sin perder detalle.</p>
+                </div>
+                <button id="botonVerPrestamos" class="btn-secundario">Ver prestamos</button>
+            </div>
+
+            <div class="panel__contenido panel__contenido--tres">
+                <div class="tarjeta tarjeta--formulario">
+                    <div class="tarjeta__titulo">
+                        <p class="panel__eyebrow">Nuevo movimiento</p>
+                        <h3>Registrar prestamo</h3>
+                    </div>
+                    <form id="formularioPrestamo" class="formulario">
+                        <label>
+                            <span>ID del usuario</span>
+                            <input type="number" id="idUsuarioPrestamo" min="1" required>
+                        </label>
+                        <label>
+                            <span>ID del libro</span>
+                            <input type="number" id="idLibroPrestamo" min="1" required>
+                        </label>
+                        <label>
+                            <span>Fecha limite</span>
+                            <input type="date" id="fechaLimitePrestamo" required>
+                        </label>
+                        <button type="submit">Crear prestamo</button>
+                    </form>
+                </div>
+
+                <div class="tarjeta tarjeta--formulario">
+                    <div class="tarjeta__titulo">
+                        <p class="panel__eyebrow">Cerrar ciclo</p>
+                        <h3>Registrar devolucion</h3>
+                    </div>
+                    <form id="formularioDevolucion" class="formulario">
+                        <label>
+                            <span>ID del prestamo</span>
+                            <input type="number" id="idPrestamoDevolver" min="1" required>
+                        </label>
+                        <button type="submit">Confirmar devolucion</button>
+                    </form>
+                </div>
+
+                <div class="tarjeta tarjeta--tabla">
+                    <div class="tarjeta__titulo">
+                        <p class="panel__eyebrow">Seguimiento</p>
+                        <h3>Prestamos activos e historico</h3>
+                    </div>
+                    <div class="tabla">
+                        <div class="tabla__scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Usuario</th>
+                                        <th>Libro</th>
+                                        <th>Prestamo</th>
+                                        <th>Limite</th>
+                                        <th>Devolucion</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cuerpoPrestamos"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="zonaMensajes" class="zona-mensajes"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
